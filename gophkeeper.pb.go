@@ -652,29 +652,28 @@ func (x *PullChangesResponse) GetHasMore() bool {
 }
 
 // Вся доступная инфа про файл
-type FileInfo struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Size  int64                  `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
-	// данное поле игнорируется в DownloadFileResponse
-	ChecksumAlgo  string `protobuf:"bytes,3,opt,name=checksum_algo,json=checksumAlgo,proto3" json:"checksum_algo,omitempty"`
+type UploadFileInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Size          int64                  `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
+	ChecksumAlgo  string                 `protobuf:"bytes,3,opt,name=checksum_algo,json=checksumAlgo,proto3" json:"checksum_algo,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *FileInfo) Reset() {
-	*x = FileInfo{}
+func (x *UploadFileInfo) Reset() {
+	*x = UploadFileInfo{}
 	mi := &file_gophkeeper_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *FileInfo) String() string {
+func (x *UploadFileInfo) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*FileInfo) ProtoMessage() {}
+func (*UploadFileInfo) ProtoMessage() {}
 
-func (x *FileInfo) ProtoReflect() protoreflect.Message {
+func (x *UploadFileInfo) ProtoReflect() protoreflect.Message {
 	mi := &file_gophkeeper_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -686,23 +685,68 @@ func (x *FileInfo) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use FileInfo.ProtoReflect.Descriptor instead.
-func (*FileInfo) Descriptor() ([]byte, []int) {
+// Deprecated: Use UploadFileInfo.ProtoReflect.Descriptor instead.
+func (*UploadFileInfo) Descriptor() ([]byte, []int) {
 	return file_gophkeeper_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *FileInfo) GetSize() int64 {
+func (x *UploadFileInfo) GetSize() int64 {
 	if x != nil {
 		return x.Size
 	}
 	return 0
 }
 
-func (x *FileInfo) GetChecksumAlgo() string {
+func (x *UploadFileInfo) GetChecksumAlgo() string {
 	if x != nil {
 		return x.ChecksumAlgo
 	}
 	return ""
+}
+
+// Вся доступная инфа про файл
+type DownloadFileInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Size          int64                  `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadFileInfo) Reset() {
+	*x = DownloadFileInfo{}
+	mi := &file_gophkeeper_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadFileInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadFileInfo) ProtoMessage() {}
+
+func (x *DownloadFileInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_gophkeeper_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadFileInfo.ProtoReflect.Descriptor instead.
+func (*DownloadFileInfo) Descriptor() ([]byte, []int) {
+	return file_gophkeeper_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *DownloadFileInfo) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
 }
 
 // Сами данные
@@ -716,7 +760,7 @@ type FileChunk struct {
 
 func (x *FileChunk) Reset() {
 	*x = FileChunk{}
-	mi := &file_gophkeeper_proto_msgTypes[12]
+	mi := &file_gophkeeper_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -728,7 +772,7 @@ func (x *FileChunk) String() string {
 func (*FileChunk) ProtoMessage() {}
 
 func (x *FileChunk) ProtoReflect() protoreflect.Message {
-	mi := &file_gophkeeper_proto_msgTypes[12]
+	mi := &file_gophkeeper_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -741,7 +785,7 @@ func (x *FileChunk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileChunk.ProtoReflect.Descriptor instead.
 func (*FileChunk) Descriptor() ([]byte, []int) {
-	return file_gophkeeper_proto_rawDescGZIP(), []int{12}
+	return file_gophkeeper_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *FileChunk) GetOffset() int64 {
@@ -758,29 +802,29 @@ func (x *FileChunk) GetData() []byte {
 	return nil
 }
 
-// Контрольная сумма
-type FileChecksum struct {
+type UploadFileEnd struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Checksum      []byte                 `protobuf:"bytes,1,opt,name=checksum,proto3" json:"checksum,omitempty"`
+	Id            []byte                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Checksum      []byte                 `protobuf:"bytes,2,opt,name=checksum,proto3" json:"checksum,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *FileChecksum) Reset() {
-	*x = FileChecksum{}
-	mi := &file_gophkeeper_proto_msgTypes[13]
+func (x *UploadFileEnd) Reset() {
+	*x = UploadFileEnd{}
+	mi := &file_gophkeeper_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *FileChecksum) String() string {
+func (x *UploadFileEnd) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*FileChecksum) ProtoMessage() {}
+func (*UploadFileEnd) ProtoMessage() {}
 
-func (x *FileChecksum) ProtoReflect() protoreflect.Message {
-	mi := &file_gophkeeper_proto_msgTypes[13]
+func (x *UploadFileEnd) ProtoReflect() protoreflect.Message {
+	mi := &file_gophkeeper_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -791,29 +835,80 @@ func (x *FileChecksum) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use FileChecksum.ProtoReflect.Descriptor instead.
-func (*FileChecksum) Descriptor() ([]byte, []int) {
-	return file_gophkeeper_proto_rawDescGZIP(), []int{13}
+// Deprecated: Use UploadFileEnd.ProtoReflect.Descriptor instead.
+func (*UploadFileEnd) Descriptor() ([]byte, []int) {
+	return file_gophkeeper_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *FileChecksum) GetChecksum() []byte {
+func (x *UploadFileEnd) GetId() []byte {
+	if x != nil {
+		return x.Id
+	}
+	return nil
+}
+
+func (x *UploadFileEnd) GetChecksum() []byte {
 	if x != nil {
 		return x.Checksum
 	}
 	return nil
 }
 
-// Порядок оправки такой
-// 1) Ровно один message FileInfo
+type DownloadFileEnd struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Checksum      []byte                 `protobuf:"bytes,2,opt,name=checksum,proto3" json:"checksum,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadFileEnd) Reset() {
+	*x = DownloadFileEnd{}
+	mi := &file_gophkeeper_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadFileEnd) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadFileEnd) ProtoMessage() {}
+
+func (x *DownloadFileEnd) ProtoReflect() protoreflect.Message {
+	mi := &file_gophkeeper_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadFileEnd.ProtoReflect.Descriptor instead.
+func (*DownloadFileEnd) Descriptor() ([]byte, []int) {
+	return file_gophkeeper_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *DownloadFileEnd) GetChecksum() []byte {
+	if x != nil {
+		return x.Checksum
+	}
+	return nil
+}
+
+// Порядок отправки такой
+// 1) Ровно один message UploadFileInfo
 // 2) Какое то количество FileChunk
-// 3) Ровно один FileChecksum
+// 3) Ровно один UploadFileEnd
 type UploadFileRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Payload:
 	//
 	//	*UploadFileRequest_Info
 	//	*UploadFileRequest_Chunk
-	//	*UploadFileRequest_Checksum
+	//	*UploadFileRequest_End
 	Payload       isUploadFileRequest_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -821,7 +916,7 @@ type UploadFileRequest struct {
 
 func (x *UploadFileRequest) Reset() {
 	*x = UploadFileRequest{}
-	mi := &file_gophkeeper_proto_msgTypes[14]
+	mi := &file_gophkeeper_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -833,7 +928,7 @@ func (x *UploadFileRequest) String() string {
 func (*UploadFileRequest) ProtoMessage() {}
 
 func (x *UploadFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gophkeeper_proto_msgTypes[14]
+	mi := &file_gophkeeper_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -846,7 +941,7 @@ func (x *UploadFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadFileRequest.ProtoReflect.Descriptor instead.
 func (*UploadFileRequest) Descriptor() ([]byte, []int) {
-	return file_gophkeeper_proto_rawDescGZIP(), []int{14}
+	return file_gophkeeper_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *UploadFileRequest) GetPayload() isUploadFileRequest_Payload {
@@ -856,7 +951,7 @@ func (x *UploadFileRequest) GetPayload() isUploadFileRequest_Payload {
 	return nil
 }
 
-func (x *UploadFileRequest) GetInfo() *FileInfo {
+func (x *UploadFileRequest) GetInfo() *UploadFileInfo {
 	if x != nil {
 		if x, ok := x.Payload.(*UploadFileRequest_Info); ok {
 			return x.Info
@@ -874,10 +969,10 @@ func (x *UploadFileRequest) GetChunk() *FileChunk {
 	return nil
 }
 
-func (x *UploadFileRequest) GetChecksum() *FileChecksum {
+func (x *UploadFileRequest) GetEnd() *UploadFileEnd {
 	if x != nil {
-		if x, ok := x.Payload.(*UploadFileRequest_Checksum); ok {
-			return x.Checksum
+		if x, ok := x.Payload.(*UploadFileRequest_End); ok {
+			return x.End
 		}
 	}
 	return nil
@@ -888,22 +983,22 @@ type isUploadFileRequest_Payload interface {
 }
 
 type UploadFileRequest_Info struct {
-	Info *FileInfo `protobuf:"bytes,1,opt,name=info,proto3,oneof"`
+	Info *UploadFileInfo `protobuf:"bytes,1,opt,name=info,proto3,oneof"`
 }
 
 type UploadFileRequest_Chunk struct {
 	Chunk *FileChunk `protobuf:"bytes,2,opt,name=chunk,proto3,oneof"`
 }
 
-type UploadFileRequest_Checksum struct {
-	Checksum *FileChecksum `protobuf:"bytes,3,opt,name=checksum,proto3,oneof"`
+type UploadFileRequest_End struct {
+	End *UploadFileEnd `protobuf:"bytes,3,opt,name=end,proto3,oneof"`
 }
 
 func (*UploadFileRequest_Info) isUploadFileRequest_Payload() {}
 
 func (*UploadFileRequest_Chunk) isUploadFileRequest_Payload() {}
 
-func (*UploadFileRequest_Checksum) isUploadFileRequest_Payload() {}
+func (*UploadFileRequest_End) isUploadFileRequest_Payload() {}
 
 type UploadFileResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -914,7 +1009,7 @@ type UploadFileResponse struct {
 
 func (x *UploadFileResponse) Reset() {
 	*x = UploadFileResponse{}
-	mi := &file_gophkeeper_proto_msgTypes[15]
+	mi := &file_gophkeeper_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -926,7 +1021,7 @@ func (x *UploadFileResponse) String() string {
 func (*UploadFileResponse) ProtoMessage() {}
 
 func (x *UploadFileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gophkeeper_proto_msgTypes[15]
+	mi := &file_gophkeeper_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -939,7 +1034,7 @@ func (x *UploadFileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadFileResponse.ProtoReflect.Descriptor instead.
 func (*UploadFileResponse) Descriptor() ([]byte, []int) {
-	return file_gophkeeper_proto_rawDescGZIP(), []int{15}
+	return file_gophkeeper_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UploadFileResponse) GetFileId() int32 {
@@ -959,7 +1054,7 @@ type DownloadFileRequest struct {
 
 func (x *DownloadFileRequest) Reset() {
 	*x = DownloadFileRequest{}
-	mi := &file_gophkeeper_proto_msgTypes[16]
+	mi := &file_gophkeeper_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -971,7 +1066,7 @@ func (x *DownloadFileRequest) String() string {
 func (*DownloadFileRequest) ProtoMessage() {}
 
 func (x *DownloadFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gophkeeper_proto_msgTypes[16]
+	mi := &file_gophkeeper_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -984,7 +1079,7 @@ func (x *DownloadFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadFileRequest.ProtoReflect.Descriptor instead.
 func (*DownloadFileRequest) Descriptor() ([]byte, []int) {
-	return file_gophkeeper_proto_rawDescGZIP(), []int{16}
+	return file_gophkeeper_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *DownloadFileRequest) GetFileId() int32 {
@@ -1001,17 +1096,17 @@ func (x *DownloadFileRequest) GetChecksumAlgo() string {
 	return ""
 }
 
-// Порядок оправки такой
-// 1) Ровно один message FileInfo
+// Порядок отправки такой
+// 1) Ровно один message DownloadFileInfo
 // 2) Какое то количество FileChunk
-// 3) Ровно один FileChecksum
+// 3) Ровно один DownloadFileEnd
 type DownloadFileResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Payload:
 	//
 	//	*DownloadFileResponse_Info
 	//	*DownloadFileResponse_Chunk
-	//	*DownloadFileResponse_Checksum
+	//	*DownloadFileResponse_End
 	Payload       isDownloadFileResponse_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1019,7 +1114,7 @@ type DownloadFileResponse struct {
 
 func (x *DownloadFileResponse) Reset() {
 	*x = DownloadFileResponse{}
-	mi := &file_gophkeeper_proto_msgTypes[17]
+	mi := &file_gophkeeper_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1031,7 +1126,7 @@ func (x *DownloadFileResponse) String() string {
 func (*DownloadFileResponse) ProtoMessage() {}
 
 func (x *DownloadFileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gophkeeper_proto_msgTypes[17]
+	mi := &file_gophkeeper_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1044,7 +1139,7 @@ func (x *DownloadFileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadFileResponse.ProtoReflect.Descriptor instead.
 func (*DownloadFileResponse) Descriptor() ([]byte, []int) {
-	return file_gophkeeper_proto_rawDescGZIP(), []int{17}
+	return file_gophkeeper_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *DownloadFileResponse) GetPayload() isDownloadFileResponse_Payload {
@@ -1054,7 +1149,7 @@ func (x *DownloadFileResponse) GetPayload() isDownloadFileResponse_Payload {
 	return nil
 }
 
-func (x *DownloadFileResponse) GetInfo() *FileInfo {
+func (x *DownloadFileResponse) GetInfo() *DownloadFileInfo {
 	if x != nil {
 		if x, ok := x.Payload.(*DownloadFileResponse_Info); ok {
 			return x.Info
@@ -1072,10 +1167,10 @@ func (x *DownloadFileResponse) GetChunk() *FileChunk {
 	return nil
 }
 
-func (x *DownloadFileResponse) GetChecksum() *FileChecksum {
+func (x *DownloadFileResponse) GetEnd() *DownloadFileEnd {
 	if x != nil {
-		if x, ok := x.Payload.(*DownloadFileResponse_Checksum); ok {
-			return x.Checksum
+		if x, ok := x.Payload.(*DownloadFileResponse_End); ok {
+			return x.End
 		}
 	}
 	return nil
@@ -1086,22 +1181,22 @@ type isDownloadFileResponse_Payload interface {
 }
 
 type DownloadFileResponse_Info struct {
-	Info *FileInfo `protobuf:"bytes,1,opt,name=info,proto3,oneof"`
+	Info *DownloadFileInfo `protobuf:"bytes,1,opt,name=info,proto3,oneof"`
 }
 
 type DownloadFileResponse_Chunk struct {
 	Chunk *FileChunk `protobuf:"bytes,2,opt,name=chunk,proto3,oneof"`
 }
 
-type DownloadFileResponse_Checksum struct {
-	Checksum *FileChecksum `protobuf:"bytes,3,opt,name=checksum,proto3,oneof"`
+type DownloadFileResponse_End struct {
+	End *DownloadFileEnd `protobuf:"bytes,3,opt,name=end,proto3,oneof"`
 }
 
 func (*DownloadFileResponse_Info) isDownloadFileResponse_Payload() {}
 
 func (*DownloadFileResponse_Chunk) isDownloadFileResponse_Payload() {}
 
-func (*DownloadFileResponse_Checksum) isDownloadFileResponse_Payload() {}
+func (*DownloadFileResponse_End) isDownloadFileResponse_Payload() {}
 
 var File_gophkeeper_proto protoreflect.FileDescriptor
 
@@ -1151,29 +1246,34 @@ const file_gophkeeper_proto_rawDesc = "" +
 	"\x13PullChangesResponse\x12=\n" +
 	"\x05items\x18\x01 \x03(\v2'.paulwwyvern.gophkeeper_proto.VaultItemR\x05items\x127\n" +
 	"\tsync_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bsyncTime\x12\x19\n" +
-	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"C\n" +
-	"\bFileInfo\x12\x12\n" +
+	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"I\n" +
+	"\x0eUploadFileInfo\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\x03R\x04size\x12#\n" +
-	"\rchecksum_algo\x18\x03 \x01(\tR\fchecksumAlgo\"7\n" +
+	"\rchecksum_algo\x18\x03 \x01(\tR\fchecksumAlgo\"&\n" +
+	"\x10DownloadFileInfo\x12\x12\n" +
+	"\x04size\x18\x02 \x01(\x03R\x04size\"7\n" +
 	"\tFileChunk\x12\x16\n" +
 	"\x06offset\x18\x01 \x01(\x03R\x06offset\x12\x12\n" +
-	"\x04data\x18\x02 \x01(\fR\x04data\"*\n" +
-	"\fFileChecksum\x12\x1a\n" +
-	"\bchecksum\x18\x01 \x01(\fR\bchecksum\"\xe7\x01\n" +
-	"\x11UploadFileRequest\x12<\n" +
-	"\x04info\x18\x01 \x01(\v2&.paulwwyvern.gophkeeper_proto.FileInfoH\x00R\x04info\x12?\n" +
-	"\x05chunk\x18\x02 \x01(\v2'.paulwwyvern.gophkeeper_proto.FileChunkH\x00R\x05chunk\x12H\n" +
-	"\bchecksum\x18\x03 \x01(\v2*.paulwwyvern.gophkeeper_proto.FileChecksumH\x00R\bchecksumB\t\n" +
+	"\x04data\x18\x02 \x01(\fR\x04data\";\n" +
+	"\rUploadFileEnd\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\fR\x02id\x12\x1a\n" +
+	"\bchecksum\x18\x02 \x01(\fR\bchecksum\"-\n" +
+	"\x0fDownloadFileEnd\x12\x1a\n" +
+	"\bchecksum\x18\x02 \x01(\fR\bchecksum\"\xe4\x01\n" +
+	"\x11UploadFileRequest\x12B\n" +
+	"\x04info\x18\x01 \x01(\v2,.paulwwyvern.gophkeeper_proto.UploadFileInfoH\x00R\x04info\x12?\n" +
+	"\x05chunk\x18\x02 \x01(\v2'.paulwwyvern.gophkeeper_proto.FileChunkH\x00R\x05chunk\x12?\n" +
+	"\x03end\x18\x03 \x01(\v2+.paulwwyvern.gophkeeper_proto.UploadFileEndH\x00R\x03endB\t\n" +
 	"\apayload\"-\n" +
 	"\x12UploadFileResponse\x12\x17\n" +
 	"\afile_id\x18\x01 \x01(\x05R\x06fileId\"S\n" +
 	"\x13DownloadFileRequest\x12\x17\n" +
 	"\afile_id\x18\x01 \x01(\x05R\x06fileId\x12#\n" +
-	"\rchecksum_algo\x18\x03 \x01(\tR\fchecksumAlgo\"\xea\x01\n" +
-	"\x14DownloadFileResponse\x12<\n" +
-	"\x04info\x18\x01 \x01(\v2&.paulwwyvern.gophkeeper_proto.FileInfoH\x00R\x04info\x12?\n" +
-	"\x05chunk\x18\x02 \x01(\v2'.paulwwyvern.gophkeeper_proto.FileChunkH\x00R\x05chunk\x12H\n" +
-	"\bchecksum\x18\x03 \x01(\v2*.paulwwyvern.gophkeeper_proto.FileChecksumH\x00R\bchecksumB\t\n" +
+	"\rchecksum_algo\x18\x03 \x01(\tR\fchecksumAlgo\"\xeb\x01\n" +
+	"\x14DownloadFileResponse\x12D\n" +
+	"\x04info\x18\x01 \x01(\v2..paulwwyvern.gophkeeper_proto.DownloadFileInfoH\x00R\x04info\x12?\n" +
+	"\x05chunk\x18\x02 \x01(\v2'.paulwwyvern.gophkeeper_proto.FileChunkH\x00R\x05chunk\x12A\n" +
+	"\x03end\x18\x03 \x01(\v2-.paulwwyvern.gophkeeper_proto.DownloadFileEndH\x00R\x03endB\t\n" +
 	"\apayload2\xce\x06\n" +
 	"\x11GophkeeperService\x12o\n" +
 	"\n" +
@@ -1199,7 +1299,7 @@ func file_gophkeeper_proto_rawDescGZIP() []byte {
 	return file_gophkeeper_proto_rawDescData
 }
 
-var file_gophkeeper_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
+var file_gophkeeper_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_gophkeeper_proto_goTypes = []any{
 	(*User)(nil),                  // 0: paulwwyvern.gophkeeper_proto.User
 	(*VaultItem)(nil),             // 1: paulwwyvern.gophkeeper_proto.VaultItem
@@ -1212,46 +1312,48 @@ var file_gophkeeper_proto_goTypes = []any{
 	(*PushChangesRequest)(nil),    // 8: paulwwyvern.gophkeeper_proto.PushChangesRequest
 	(*PullChangesRequest)(nil),    // 9: paulwwyvern.gophkeeper_proto.PullChangesRequest
 	(*PullChangesResponse)(nil),   // 10: paulwwyvern.gophkeeper_proto.PullChangesResponse
-	(*FileInfo)(nil),              // 11: paulwwyvern.gophkeeper_proto.FileInfo
-	(*FileChunk)(nil),             // 12: paulwwyvern.gophkeeper_proto.FileChunk
-	(*FileChecksum)(nil),          // 13: paulwwyvern.gophkeeper_proto.FileChecksum
-	(*UploadFileRequest)(nil),     // 14: paulwwyvern.gophkeeper_proto.UploadFileRequest
-	(*UploadFileResponse)(nil),    // 15: paulwwyvern.gophkeeper_proto.UploadFileResponse
-	(*DownloadFileRequest)(nil),   // 16: paulwwyvern.gophkeeper_proto.DownloadFileRequest
-	(*DownloadFileResponse)(nil),  // 17: paulwwyvern.gophkeeper_proto.DownloadFileResponse
-	(*timestamppb.Timestamp)(nil), // 18: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),         // 19: google.protobuf.Empty
+	(*UploadFileInfo)(nil),        // 11: paulwwyvern.gophkeeper_proto.UploadFileInfo
+	(*DownloadFileInfo)(nil),      // 12: paulwwyvern.gophkeeper_proto.DownloadFileInfo
+	(*FileChunk)(nil),             // 13: paulwwyvern.gophkeeper_proto.FileChunk
+	(*UploadFileEnd)(nil),         // 14: paulwwyvern.gophkeeper_proto.UploadFileEnd
+	(*DownloadFileEnd)(nil),       // 15: paulwwyvern.gophkeeper_proto.DownloadFileEnd
+	(*UploadFileRequest)(nil),     // 16: paulwwyvern.gophkeeper_proto.UploadFileRequest
+	(*UploadFileResponse)(nil),    // 17: paulwwyvern.gophkeeper_proto.UploadFileResponse
+	(*DownloadFileRequest)(nil),   // 18: paulwwyvern.gophkeeper_proto.DownloadFileRequest
+	(*DownloadFileResponse)(nil),  // 19: paulwwyvern.gophkeeper_proto.DownloadFileResponse
+	(*timestamppb.Timestamp)(nil), // 20: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),         // 21: google.protobuf.Empty
 }
 var file_gophkeeper_proto_depIdxs = []int32{
-	18, // 0: paulwwyvern.gophkeeper_proto.VaultItem.created_at:type_name -> google.protobuf.Timestamp
-	18, // 1: paulwwyvern.gophkeeper_proto.VaultItem.updated_at:type_name -> google.protobuf.Timestamp
+	20, // 0: paulwwyvern.gophkeeper_proto.VaultItem.created_at:type_name -> google.protobuf.Timestamp
+	20, // 1: paulwwyvern.gophkeeper_proto.VaultItem.updated_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: paulwwyvern.gophkeeper_proto.CreateUserRequest.user:type_name -> paulwwyvern.gophkeeper_proto.User
 	1,  // 3: paulwwyvern.gophkeeper_proto.PushChangesRequest.items:type_name -> paulwwyvern.gophkeeper_proto.VaultItem
-	18, // 4: paulwwyvern.gophkeeper_proto.PullChangesRequest.last_sync_time:type_name -> google.protobuf.Timestamp
+	20, // 4: paulwwyvern.gophkeeper_proto.PullChangesRequest.last_sync_time:type_name -> google.protobuf.Timestamp
 	1,  // 5: paulwwyvern.gophkeeper_proto.PullChangesResponse.items:type_name -> paulwwyvern.gophkeeper_proto.VaultItem
-	18, // 6: paulwwyvern.gophkeeper_proto.PullChangesResponse.sync_time:type_name -> google.protobuf.Timestamp
-	11, // 7: paulwwyvern.gophkeeper_proto.UploadFileRequest.info:type_name -> paulwwyvern.gophkeeper_proto.FileInfo
-	12, // 8: paulwwyvern.gophkeeper_proto.UploadFileRequest.chunk:type_name -> paulwwyvern.gophkeeper_proto.FileChunk
-	13, // 9: paulwwyvern.gophkeeper_proto.UploadFileRequest.checksum:type_name -> paulwwyvern.gophkeeper_proto.FileChecksum
-	11, // 10: paulwwyvern.gophkeeper_proto.DownloadFileResponse.info:type_name -> paulwwyvern.gophkeeper_proto.FileInfo
-	12, // 11: paulwwyvern.gophkeeper_proto.DownloadFileResponse.chunk:type_name -> paulwwyvern.gophkeeper_proto.FileChunk
-	13, // 12: paulwwyvern.gophkeeper_proto.DownloadFileResponse.checksum:type_name -> paulwwyvern.gophkeeper_proto.FileChecksum
+	20, // 6: paulwwyvern.gophkeeper_proto.PullChangesResponse.sync_time:type_name -> google.protobuf.Timestamp
+	11, // 7: paulwwyvern.gophkeeper_proto.UploadFileRequest.info:type_name -> paulwwyvern.gophkeeper_proto.UploadFileInfo
+	13, // 8: paulwwyvern.gophkeeper_proto.UploadFileRequest.chunk:type_name -> paulwwyvern.gophkeeper_proto.FileChunk
+	14, // 9: paulwwyvern.gophkeeper_proto.UploadFileRequest.end:type_name -> paulwwyvern.gophkeeper_proto.UploadFileEnd
+	12, // 10: paulwwyvern.gophkeeper_proto.DownloadFileResponse.info:type_name -> paulwwyvern.gophkeeper_proto.DownloadFileInfo
+	13, // 11: paulwwyvern.gophkeeper_proto.DownloadFileResponse.chunk:type_name -> paulwwyvern.gophkeeper_proto.FileChunk
+	15, // 12: paulwwyvern.gophkeeper_proto.DownloadFileResponse.end:type_name -> paulwwyvern.gophkeeper_proto.DownloadFileEnd
 	2,  // 13: paulwwyvern.gophkeeper_proto.GophkeeperService.CreateUser:input_type -> paulwwyvern.gophkeeper_proto.CreateUserRequest
 	4,  // 14: paulwwyvern.gophkeeper_proto.GophkeeperService.Login:input_type -> paulwwyvern.gophkeeper_proto.LoginRequest
 	6,  // 15: paulwwyvern.gophkeeper_proto.GophkeeperService.GetSalt:input_type -> paulwwyvern.gophkeeper_proto.GetSaltRequest
-	19, // 16: paulwwyvern.gophkeeper_proto.GophkeeperService.GetUser:input_type -> google.protobuf.Empty
+	21, // 16: paulwwyvern.gophkeeper_proto.GophkeeperService.GetUser:input_type -> google.protobuf.Empty
 	8,  // 17: paulwwyvern.gophkeeper_proto.GophkeeperService.PushChanges:input_type -> paulwwyvern.gophkeeper_proto.PushChangesRequest
 	9,  // 18: paulwwyvern.gophkeeper_proto.GophkeeperService.PullChanges:input_type -> paulwwyvern.gophkeeper_proto.PullChangesRequest
-	14, // 19: paulwwyvern.gophkeeper_proto.GophkeeperService.UploadFile:input_type -> paulwwyvern.gophkeeper_proto.UploadFileRequest
-	16, // 20: paulwwyvern.gophkeeper_proto.GophkeeperService.DownloadFile:input_type -> paulwwyvern.gophkeeper_proto.DownloadFileRequest
+	16, // 19: paulwwyvern.gophkeeper_proto.GophkeeperService.UploadFile:input_type -> paulwwyvern.gophkeeper_proto.UploadFileRequest
+	18, // 20: paulwwyvern.gophkeeper_proto.GophkeeperService.DownloadFile:input_type -> paulwwyvern.gophkeeper_proto.DownloadFileRequest
 	3,  // 21: paulwwyvern.gophkeeper_proto.GophkeeperService.CreateUser:output_type -> paulwwyvern.gophkeeper_proto.CreateUserResponse
 	5,  // 22: paulwwyvern.gophkeeper_proto.GophkeeperService.Login:output_type -> paulwwyvern.gophkeeper_proto.LoginResponse
 	7,  // 23: paulwwyvern.gophkeeper_proto.GophkeeperService.GetSalt:output_type -> paulwwyvern.gophkeeper_proto.GetSaltResponse
 	0,  // 24: paulwwyvern.gophkeeper_proto.GophkeeperService.GetUser:output_type -> paulwwyvern.gophkeeper_proto.User
-	19, // 25: paulwwyvern.gophkeeper_proto.GophkeeperService.PushChanges:output_type -> google.protobuf.Empty
+	21, // 25: paulwwyvern.gophkeeper_proto.GophkeeperService.PushChanges:output_type -> google.protobuf.Empty
 	10, // 26: paulwwyvern.gophkeeper_proto.GophkeeperService.PullChanges:output_type -> paulwwyvern.gophkeeper_proto.PullChangesResponse
-	15, // 27: paulwwyvern.gophkeeper_proto.GophkeeperService.UploadFile:output_type -> paulwwyvern.gophkeeper_proto.UploadFileResponse
-	17, // 28: paulwwyvern.gophkeeper_proto.GophkeeperService.DownloadFile:output_type -> paulwwyvern.gophkeeper_proto.DownloadFileResponse
+	17, // 27: paulwwyvern.gophkeeper_proto.GophkeeperService.UploadFile:output_type -> paulwwyvern.gophkeeper_proto.UploadFileResponse
+	19, // 28: paulwwyvern.gophkeeper_proto.GophkeeperService.DownloadFile:output_type -> paulwwyvern.gophkeeper_proto.DownloadFileResponse
 	21, // [21:29] is the sub-list for method output_type
 	13, // [13:21] is the sub-list for method input_type
 	13, // [13:13] is the sub-list for extension type_name
@@ -1264,15 +1366,15 @@ func file_gophkeeper_proto_init() {
 	if File_gophkeeper_proto != nil {
 		return
 	}
-	file_gophkeeper_proto_msgTypes[14].OneofWrappers = []any{
+	file_gophkeeper_proto_msgTypes[16].OneofWrappers = []any{
 		(*UploadFileRequest_Info)(nil),
 		(*UploadFileRequest_Chunk)(nil),
-		(*UploadFileRequest_Checksum)(nil),
+		(*UploadFileRequest_End)(nil),
 	}
-	file_gophkeeper_proto_msgTypes[17].OneofWrappers = []any{
+	file_gophkeeper_proto_msgTypes[19].OneofWrappers = []any{
 		(*DownloadFileResponse_Info)(nil),
 		(*DownloadFileResponse_Chunk)(nil),
-		(*DownloadFileResponse_Checksum)(nil),
+		(*DownloadFileResponse_End)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -1280,7 +1382,7 @@ func file_gophkeeper_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gophkeeper_proto_rawDesc), len(file_gophkeeper_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   18,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

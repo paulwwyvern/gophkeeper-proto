@@ -96,11 +96,15 @@ message PullChangesResponse {
 
 
 // Вся доступная инфа про файл
-message FileInfo {
+message UploadFileInfo {
   int64 size = 2;
 
-  // данное поле игнорируется в DownloadFileResponse
   string checksum_algo = 3;
+}
+
+// Вся доступная инфа про файл
+message DownloadFileInfo {
+  int64 size = 2;
 }
 
 // Сами данные
@@ -109,22 +113,28 @@ message FileChunk {
   bytes data = 2;
 }
 
-// Контрольная сумма
-message FileChecksum {
-  bytes checksum = 1;
+
+message UploadFileEnd {
+  bytes id = 1;
+  bytes checksum = 2;
+}
+
+
+message DownloadFileEnd {
+  bytes checksum = 2;
 }
 
 
 
-// Порядок оправки такой
-// 1) Ровно один message FileInfo
+// Порядок отправки такой
+// 1) Ровно один message UploadFileInfo
 // 2) Какое то количество FileChunk
-// 3) Ровно один FileChecksum
+// 3) Ровно один UploadFileEnd
 message UploadFileRequest {
   oneof payload {
-    FileInfo info = 1;
+    UploadFileInfo info = 1;
     FileChunk chunk = 2;
-    FileChecksum checksum = 3;
+    UploadFileEnd end = 3;
   }
 }
 
@@ -139,14 +149,14 @@ message DownloadFileRequest {
   string checksum_algo = 3;
 }
 
-// Порядок оправки такой
-// 1) Ровно один message FileInfo
+// Порядок отправки такой
+// 1) Ровно один message DownloadFileInfo
 // 2) Какое то количество FileChunk
-// 3) Ровно один FileChecksum
+// 3) Ровно один DownloadFileEnd
 message DownloadFileResponse {
   oneof payload {
-    FileInfo info = 1;
+    DownloadFileInfo info = 1;
     FileChunk chunk = 2;
-    FileChecksum checksum = 3;
+    DownloadFileEnd end = 3;
   }
 }

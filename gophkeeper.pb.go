@@ -654,6 +654,7 @@ func (x *PullChangesResponse) GetHasMore() bool {
 // Вся доступная инфа про файл
 type UploadFileInfo struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            []byte                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Size          int64                  `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
 	ChecksumAlgo  string                 `protobuf:"bytes,3,opt,name=checksum_algo,json=checksumAlgo,proto3" json:"checksum_algo,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -688,6 +689,13 @@ func (x *UploadFileInfo) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UploadFileInfo.ProtoReflect.Descriptor instead.
 func (*UploadFileInfo) Descriptor() ([]byte, []int) {
 	return file_gophkeeper_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *UploadFileInfo) GetId() []byte {
+	if x != nil {
+		return x.Id
+	}
+	return nil
 }
 
 func (x *UploadFileInfo) GetSize() int64 {
@@ -804,7 +812,6 @@ func (x *FileChunk) GetData() []byte {
 
 type UploadFileEnd struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            []byte                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Checksum      []byte                 `protobuf:"bytes,2,opt,name=checksum,proto3" json:"checksum,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -838,13 +845,6 @@ func (x *UploadFileEnd) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UploadFileEnd.ProtoReflect.Descriptor instead.
 func (*UploadFileEnd) Descriptor() ([]byte, []int) {
 	return file_gophkeeper_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *UploadFileEnd) GetId() []byte {
-	if x != nil {
-		return x.Id
-	}
-	return nil
 }
 
 func (x *UploadFileEnd) GetChecksum() []byte {
@@ -1246,17 +1246,17 @@ const file_gophkeeper_proto_rawDesc = "" +
 	"\x13PullChangesResponse\x12=\n" +
 	"\x05items\x18\x01 \x03(\v2'.paulwwyvern.gophkeeper_proto.VaultItemR\x05items\x127\n" +
 	"\tsync_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bsyncTime\x12\x19\n" +
-	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"I\n" +
-	"\x0eUploadFileInfo\x12\x12\n" +
+	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"Y\n" +
+	"\x0eUploadFileInfo\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\fR\x02id\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\x03R\x04size\x12#\n" +
 	"\rchecksum_algo\x18\x03 \x01(\tR\fchecksumAlgo\"&\n" +
 	"\x10DownloadFileInfo\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\x03R\x04size\"7\n" +
 	"\tFileChunk\x12\x16\n" +
 	"\x06offset\x18\x01 \x01(\x03R\x06offset\x12\x12\n" +
-	"\x04data\x18\x02 \x01(\fR\x04data\";\n" +
-	"\rUploadFileEnd\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\fR\x02id\x12\x1a\n" +
+	"\x04data\x18\x02 \x01(\fR\x04data\"+\n" +
+	"\rUploadFileEnd\x12\x1a\n" +
 	"\bchecksum\x18\x02 \x01(\fR\bchecksum\"-\n" +
 	"\x0fDownloadFileEnd\x12\x1a\n" +
 	"\bchecksum\x18\x02 \x01(\fR\bchecksum\"\xe4\x01\n" +

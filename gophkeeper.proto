@@ -34,9 +34,7 @@ message User {
 
 message VaultItem {
   bytes id = 1;
-  int32 label = 2;
-  string title = 3;
-  string description = 4;
+  bool is_file = 4;
   google.protobuf.Timestamp created_at = 5;
   google.protobuf.Timestamp updated_at = 6;
 

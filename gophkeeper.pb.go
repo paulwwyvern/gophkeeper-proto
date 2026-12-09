@@ -102,6 +102,8 @@ func (x *User) GetVaultKeyNonce() []byte {
 type VaultItem struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Id             []byte                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Label          int32                  `protobuf:"varint,2,opt,name=label,proto3" json:"label,omitempty"`
+	Title          string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
 	IsFile         bool                   `protobuf:"varint,4,opt,name=is_file,json=isFile,proto3" json:"is_file,omitempty"`
 	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
@@ -147,6 +149,20 @@ func (x *VaultItem) GetId() []byte {
 		return x.Id
 	}
 	return nil
+}
+
+func (x *VaultItem) GetLabel() int32 {
+	if x != nil {
+		return x.Label
+	}
+	return 0
+}
+
+func (x *VaultItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
 }
 
 func (x *VaultItem) GetIsFile() bool {
@@ -1192,9 +1208,11 @@ const file_gophkeeper_proto_rawDesc = "" +
 	"\x05login\x18\x02 \x01(\tR\x05login\x12\x12\n" +
 	"\x04salt\x18\x03 \x01(\fR\x04salt\x12\x1a\n" +
 	"\bvaultKey\x18\x04 \x01(\fR\bvaultKey\x12%\n" +
-	"\x0evaultKey_nonce\x18\x05 \x01(\fR\rvaultKeyNonce\"\x90\x02\n" +
+	"\x0evaultKey_nonce\x18\x05 \x01(\fR\rvaultKeyNonce\"\xbc\x02\n" +
 	"\tVaultItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\fR\x02id\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\fR\x02id\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\x05R\x05label\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x17\n" +
 	"\ais_file\x18\x04 \x01(\bR\x06isFile\x129\n" +
 	"\n" +
 	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
